@@ -1,0 +1,97 @@
+/* ============================================================
+   SEÇÕES — como funciona, área, garantia, FAQ,
+   chamada final, rodapé e animação de entrada (reveal).
+   ============================================================ */
+
+  /* ---------- passos do "como funciona" ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+  .steps::before{content:"";position:absolute;top:27px;left:6%;right:6%;height:1px;
+    background:linear-gradient(90deg,var(--transparente),var(--line-strong) 15%,var(--line-strong) 85%,var(--transparente))}
+  .step{padding:0 26px;position:relative}
+  .step:first-child{padding-left:0}
+  .step:last-child{padding-right:0}
+  .step .n{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px;color:var(--green-bright);
+    background:var(--bg-2);border:1px solid var(--line-strong);
+    box-shadow:0 0 0 8px var(--bg),0 0 34px -8px var(--verde-transparente-50)}
+  .step h3{font-size:19px;font-weight:800;margin:24px 0 9px}
+  .step p{color:var(--muted);font-size:15px;line-height:1.6}
+  .step p strong{color:var(--ink)}
+
+  /* ---------- área atendida e deslocamento ---------- */
+  .area-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .cities{display:flex;flex-direction:column}
+  .city{display:flex;align-items:baseline;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line)}
+  .city:first-child{border-top:1px solid var(--line)}
+  .city .idx{font-family:"JetBrains Mono",monospace;color:var(--green);font-size:13px;font-weight:700}
+  .city .name{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1}
+  .city .uf{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:14px}
+  .travel{border:1px solid var(--line);border-radius:26px;padding:36px;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel))}
+  .travel h3{font-size:22px;font-weight:800;margin-bottom:8px}
+  .travel > p{color:var(--muted);font-size:15.5px;margin-bottom:24px}
+  .travel-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 0;border-top:1px solid var(--line)}
+  .travel-row .dist{color:var(--muted);font-weight:600;font-size:15.5px}
+  .travel-row .fee{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:18px;color:var(--green-bright);white-space:nowrap}
+  .travel .fine{margin-top:20px;color:var(--faint);font-size:14px;line-height:1.6}
+
+  /* ---------- faixa de garantia ---------- */
+  .guarantee{padding:0}
+  .g-card{position:relative;overflow:hidden;border-radius:30px;border:1px solid var(--line-strong);
+    padding:64px;display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center;
+    background:linear-gradient(115deg,var(--painel-garantia-inicio) 0%,var(--painel-garantia-fim) 65%)}
+  .g-card::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(520px 320px at 12% 50%,var(--verde-transparente-18),var(--transparente) 65%)}
+  .g-num{position:relative;font-family:"Archivo",sans-serif;font-weight:900;line-height:.9;
+    font-size:clamp(96px,13vw,168px);letter-spacing:-.04em;color:var(--transparente);
+    background:linear-gradient(180deg,var(--texto-gradiente-inicio),var(--green) 75%);-webkit-background-clip:text;background-clip:text}
+  .g-num small{display:block;font-size:clamp(17px,2vw,22px);letter-spacing:.32em;color:var(--green-bright);
+    -webkit-text-fill-color:var(--green-bright);margin-top:12px;font-weight:800}
+  .g-text{position:relative}
+  .g-text h2{font-size:clamp(28px,3.4vw,42px);font-weight:900;margin-bottom:16px}
+  .g-text p{color:var(--muted);max-width:36em;font-size:17px}
+  .g-text p strong{color:var(--ink)}
+
+  /* ---------- perguntas frequentes ---------- */
+  .faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .faq-list{border-top:1px solid var(--line)}
+  details{border-bottom:1px solid var(--line)}
+  summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;
+    padding:24px 4px;font-family:"Archivo",sans-serif;font-weight:700;font-size:18px;line-height:1.35;min-height:44px}
+  summary::-webkit-details-marker{display:none}
+  summary .q{flex:1}
+  summary .plus{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);
+    display:grid;place-items:center;color:var(--green);transition:transform .3s ease,background .3s ease}
+  details[open] summary .plus{transform:rotate(45deg);background:var(--verde-transparente-10)}
+  details .a{padding:0 54px 26px 4px;color:var(--muted);font-size:16px;line-height:1.65}
+  details .a strong{color:var(--ink)}
+
+  /* ---------- chamada final ---------- */
+  .final{padding:40px 0 120px;text-align:center;position:relative}
+  .final::before{content:"";position:absolute;inset:auto 0 -30% 0;height:80%;pointer-events:none;
+    background:radial-gradient(ellipse 60% 90% at 50% 100%,var(--verde-transparente-16),var(--transparente) 65%)}
+  .final img{width:min(300px,70%);height:auto;margin:0 auto 8px;display:block;position:relative;
+    filter:drop-shadow(0 12px 30px var(--verde-transparente-25))}
+  .final h2{position:relative;font-size:clamp(38px,6vw,72px);font-weight:900;max-width:13em;margin:26px auto 20px}
+  .final h2 .accent{color:var(--transparente);background:linear-gradient(92deg,var(--green-bright),var(--green));
+    -webkit-background-clip:text;background-clip:text}
+  .final p{position:relative;color:var(--muted);font-size:18px;max-width:32em;margin:0 auto 38px}
+  .final .btn{position:relative;min-height:60px;padding:18px 40px;font-size:18px}
+  .final .phone{position:relative;margin-top:22px;color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:15px}
+  .final .phone a{color:var(--muted);text-decoration:none;padding:8px 4px}
+  .final .phone a:hover{color:var(--green-bright)}
+
+  /* ---------- rodapé ---------- */
+  footer{border-top:1px solid var(--line);padding:44px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-in{display:flex;flex-wrap:wrap;align-items:center;gap:24px 44px}
+  .foot-in img{height:46px;width:auto}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 28px;margin-left:auto}
+  .foot-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px;transition:color .2s}
+  .foot-links a:hover{color:var(--green-bright)}
+  .foot-base{margin-top:30px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 32px;color:var(--faint);font-size:13.5px}
+
+  /* ---------- animação de entrada ao rolar ---------- */
+  .reveal{transform:translateY(22px);transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+  .reveal.in{transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}

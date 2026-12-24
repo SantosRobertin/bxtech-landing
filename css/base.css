@@ -1,0 +1,35 @@
+/* ============================================================
+   BASE — estilos gerais da página inteira
+   Reset, fontes, largura do conteúdo e o brilho de fundo.
+   Cores: todas vêm de css/variaveis.css via var().
+   ============================================================ */
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--green);color:var(--texto-sobre-verde)}
+  img{max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Archivo",sans-serif;margin:0;line-height:1.04;letter-spacing:-.02em;overflow-wrap:break-word;text-wrap:balance}
+  p{margin:0}
+  .wrap{width:min(var(--wrap),100% - 40px);margin-inline:auto}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- fundo ambiente (brilho verde atrás de tudo) ---------- */
+  .ambient{position:fixed;inset:0;width:100%;overflow:hidden;z-index:-2;pointer-events:none;background:
+    radial-gradient(900px 520px at 85% -10%,var(--verde-transparente-13),var(--transparente) 60%),
+    radial-gradient(700px 500px at -15% 35%,var(--verde-escuro-transparente-070),var(--transparente) 60%),
+    radial-gradient(800px 600px at 50% 115%,var(--verde-transparente-080),var(--transparente) 60%),
+    var(--bg);}
+  .ambient::after{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(var(--verde-claro-transparente-035) 1px,var(--transparente) 1px),
+                     linear-gradient(90deg,var(--verde-claro-transparente-035) 1px,var(--transparente) 1px);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,var(--preto) 30%,var(--transparente) 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,var(--preto) 30%,var(--transparente) 75%);}

@@ -1,0 +1,36 @@
+/* ============================================================
+   UTILIDADES — classes pequenas de ajuste pontual
+   Substituem os antigos style="" inline do HTML, para o
+   index.html ficar só com conteúdo e estrutura.
+   Carrega por último: o ajuste daqui vence os demais arquivos.
+   ============================================================ */
+
+/* Nota pequena e apagada (ex.: observação abaixo de um bloco) */
+.nota-pequena{color:var(--faint);font-size:14px}
+
+/* Bloco com respiro acima, sem margem abaixo */
+.bloco-respiro{margin-top:22px;margin-bottom:0}
+
+/* Bloco com respiro maior acima */
+.bloco-respiro-grande{margin-top:48px;margin-bottom:0}
+
+/* Texto alinhado à esquerda com respiro acima */
+.texto-esquerda-respiro{margin-top:16px;text-align:left}
+
+/* Texto só alinhado à esquerda */
+.texto-esquerda{text-align:left}
+
+/* Seção colada na anterior (menos respiro no topo) */
+.secao-colada{padding-top:20px}
+
+/* Título do FAQ, um pouco menor que os títulos de seção */
+.titulo-faq{font-size:clamp(31px,5vw,54px);font-weight:900}
+
+/* Palavra em verde dentro de um título */
+.destaque-verde{color:var(--green)}
+
+/* Parágrafo final da garantia, largura controlada */
+.texto-garantia-final{color:var(--muted);margin-top:20px;max-width:24em}
+
+/* Respiro acima de um botão/bloco */
+.respiro-acima{margin-top:30px}

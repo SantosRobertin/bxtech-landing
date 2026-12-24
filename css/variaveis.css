@@ -1,0 +1,85 @@
+/* ============================================================
+   VARIÁVEIS — todas as cores (e medidas-chave) da landing
+   ------------------------------------------------------------
+   Para mudar uma cor da página inteira, mude AQUI.
+   Nenhum outro arquivo CSS usa cor direta: tudo é var(--nome).
+   Exemplo: trocar o verde da marca = mudar --green abaixo.
+   ============================================================ */
+:root{
+  --bg:#050807; /* Fundo principal da página (preto esverdeado) */
+  --bg-2:#080d0a; /* Fundo secundário */
+  --panel:#0a110d; /* Fundo dos cards/painéis */
+  --panel-2:#0d1611; /* Fundo dos painéis, tom mais claro */
+  --green:#00e676; /* Verde principal da BXTech */
+  --green-bright:#4dff9d; /* Verde claro (destaques, preços, gradientes) */
+  --green-deep:#00b35c; /* Verde escuro (fim de gradiente) */
+  --ink:#f2f7f3; /* Texto principal (quase branco) */
+  --muted:#a7bcb0; /* Texto secundário */
+  --faint:#6f8578; /* Texto apagado (legendas e notas) */
+  --line:rgba(120,255,180,.13); /* Linha divisória suave */
+  --line-strong:rgba(120,255,180,.28); /* Linha divisória mais visível */
+  --radius:20px; /* Raio padrão dos cantos arredondados */
+  --header-h:68px; /* Altura do cabeçalho fixo */
+  --wrap:1180px; /* Largura máxima do conteúdo */
+  --bottom-padding:0px; /* Respiro extra no fim da página (celulares com barra inferior) */
+
+  /* ----- cores que antes estavam soltas no código ----- */
+  --transparente: transparent; /* Sem cor (gradientes e bordas invisíveis) */
+  --fundo-cabecalho: rgba(5,8,7,.95); /* Fundo do cabeçalho fixo */
+  --fundo-cabecalho-rolado: rgba(5,8,7,.98); /* Fundo do cabeçalho depois de rolar a página */
+  --texto-sobre-verde: #03130a; /* Texto escuro sobre fundo verde (botões e selos) */
+  --verde-botao-fim: #00cc6a; /* Verde final do gradiente dos botões */
+  --verde-gradiente-texto-fim: #00c853; /* Verde final do gradiente do título principal */
+  --texto-suave: #d7e8dd; /* Texto de benefício/descrição, mais claro que o texto secundário */
+  --texto-gradiente-inicio: #eafff2; /* Cor inicial do gradiente do número da garantia */
+  --painel-logo-inicio: #0e1a13; /* Gradiente do card da logo: cor inicial */
+  --painel-logo-meio: #081009; /* Gradiente do card da logo: cor do meio */
+  --painel-destaque-inicio: #0c1a11; /* Gradiente do card em destaque: cor inicial */
+  --painel-destaque-fim: #071009; /* Gradiente do card em destaque: cor final */
+  --painel-garantia-inicio: #0d1c12; /* Gradiente do card de garantia: cor inicial */
+  --painel-garantia-fim: #060c08; /* Gradiente do card de garantia: cor final */
+  --preto: #000; /* Preto puro (usado na máscara do fundo ambiente) */
+  /* Verde principal com transparência (brilhos, bordas e fundos suaves) — o número no nome é a opacidade */
+  --verde-transparente-00: rgba(0,230,118,0);
+  --verde-transparente-028: rgba(0,230,118,.028);
+  --verde-transparente-040: rgba(0,230,118,.04);
+  --verde-transparente-050: rgba(0,230,118,.05);
+  --verde-transparente-070: rgba(0,230,118,.07);
+  --verde-transparente-080: rgba(0,230,118,.08);
+  --verde-transparente-090: rgba(0,230,118,.09);
+  --verde-transparente-10: rgba(0,230,118,.1);
+  --verde-transparente-11: rgba(0,230,118,.11);
+  --verde-transparente-12: rgba(0,230,118,.12);
+  --verde-transparente-13: rgba(0,230,118,.13);
+  --verde-transparente-16: rgba(0,230,118,.16);
+  --verde-transparente-17: rgba(0,230,118,.17);
+  --verde-transparente-18: rgba(0,230,118,.18);
+  --verde-transparente-20: rgba(0,230,118,.20);
+  --verde-transparente-22: rgba(0,230,118,.22);
+  --verde-transparente-25: rgba(0,230,118,.25);
+  --verde-transparente-28: rgba(0,230,118,.28);
+  --verde-transparente-30: rgba(0,230,118,.30);
+  --verde-transparente-35: rgba(0,230,118,.35);
+  --verde-transparente-38: rgba(0,230,118,.38);
+  --verde-transparente-40: rgba(0,230,118,.4);
+  --verde-transparente-45: rgba(0,230,118,.45);
+  --verde-transparente-50: rgba(0,230,118,.5);
+  --verde-transparente-55: rgba(0,230,118,.55);
+  --verde-transparente-65: rgba(0,230,118,.65);
+  /* Verde escuro com transparência — o número no nome é a opacidade */
+  --verde-escuro-transparente-070: rgba(0,179,92,.07);
+  /* Verde claro com transparência (brilho do fundo) — o número no nome é a opacidade */
+  --verde-claro-transparente-035: rgba(140,255,195,.035);
+  --verde-claro-transparente-050: rgba(140,255,195,.05);
+  /* Branco com transparência (fundos e bordas bem suaves) — o número no nome é a opacidade */
+  --branco-transparente-00: rgba(255,255,255,0);
+  --branco-transparente-015: rgba(255,255,255,.015);
+  --branco-transparente-022: rgba(255,255,255,.022);
+  --branco-transparente-030: rgba(255,255,255,.03);
+  --branco-transparente-055: rgba(255,255,255,.055);
+  --branco-transparente-060: rgba(255,255,255,.06);
+  --branco-transparente-45: rgba(255,255,255,.45);
+  /* Preto com transparência (sombras) — o número no nome é a opacidade */
+  --preto-transparente-80: rgba(0,0,0,.8);
+  --preto-transparente-85: rgba(0,0,0,.85);
+}

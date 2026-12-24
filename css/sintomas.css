@@ -1,0 +1,66 @@
+/* ============================================================
+   SINTOMAS — cards clicáveis "Qual é o problema?"
+   O clique expande a explicação (JS em js/main.js);
+   só o botão "Pedir orçamento" leva ao WhatsApp.
+   ============================================================ */
+
+  /* ---------- seções em geral ---------- */
+  section{padding:104px 0}
+  section[id],main[id]{scroll-margin-top:calc(var(--header-h) + 20px)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(34px,4.2vw,54px);font-weight:900;max-width:14em}
+  .sec-head h2 .accent{color:var(--green)}
+  .sec-head .side{color:var(--muted);max-width:26em;font-size:16.5px;padding-bottom:6px}
+  .sec-tag{display:flex;align-items:center;gap:14px;margin-bottom:20px;color:var(--faint);
+    font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+  .sec-tag .n{color:var(--green)}
+  .sec-tag::after{content:"";height:1px;flex:1;background:var(--line)}
+
+  /* ---------- cards de sintomas ---------- */
+  .symptoms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  .symptom{
+    position:relative;display:flex;flex-direction:column;
+    border-radius:var(--radius);overflow:hidden;
+    background:linear-gradient(165deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);
+    transition:border-color .25s ease,box-shadow .25s ease;
+  }
+  .symptom:hover{border-color:var(--line-strong);
+    box-shadow:0 24px 44px -22px var(--preto-transparente-80),0 0 44px -18px var(--verde-transparente-40)}
+  .symptom.open{border-color:var(--verde-transparente-45);
+    box-shadow:0 24px 44px -22px var(--preto-transparente-80),0 0 44px -18px var(--verde-transparente-45)}
+  .symptom-toggle{
+    display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;
+    padding:28px 28px 18px;background:none;border:none;cursor:pointer;text-align:left;
+    color:inherit;font:inherit;-webkit-tap-highlight-color:var(--transparente);
+  }
+  .symptom-toggle:focus-visible{outline:2px solid var(--green);outline-offset:-2px;border-radius:var(--radius) var(--radius) 0 0}
+  .symptom .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:var(--green);
+    background:var(--verde-transparente-090);border:1px solid var(--verde-transparente-22);transition:background .25s ease}
+  .symptom.open .ic{background:var(--verde-transparente-17)}
+  .symptom-title{display:block;font-family:"Archivo",sans-serif;font-size:20px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+  .symptom-desc{display:block;color:var(--muted);font-size:15px;line-height:1.55}
+  .symptom-hint{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    color:var(--green-bright);font-weight:700;font-size:14.5px}
+  .symptom-hint .chev{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--line-strong);color:var(--green);transition:transform .3s ease,background .3s ease}
+  .symptom.open .symptom-hint .chev{transform:rotate(180deg);background:var(--verde-transparente-12)}
+  .symptom-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.22,.8,.3,1)}
+  .symptom.open .symptom-detail{grid-template-rows:1fr}
+  .symptom-detail-in{overflow:hidden;min-height:0}
+  .symptom-detail-body{margin:2px 28px 0;padding:18px 0 2px;border-top:1px solid var(--line);
+    display:flex;flex-direction:column;gap:12px}
+  .symptom-detail-body p{color:var(--muted);font-size:15px;line-height:1.6}
+  .symptom-detail-body strong{color:var(--ink)}
+  .symptom-cta-wrap{margin-top:auto;padding:18px 28px 28px}
+  .symptom-cta{
+    display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;
+    padding:13px 20px;border-radius:999px;text-decoration:none;
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:15.5px;color:var(--green-bright);
+    background:var(--verde-transparente-080);border:1px solid var(--verde-transparente-38);
+    transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .symptom-cta:hover{background:linear-gradient(180deg,var(--green-bright),var(--green) 55%,var(--verde-botao-fim));
+    border-color:var(--transparente);color:var(--texto-sobre-verde);transform:translateY(-1px)}
+  .symptom-cta:focus-visible{outline:2px solid var(--green-bright);outline-offset:3px}
+  .symptom-cta svg{flex:none}

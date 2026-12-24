@@ -1,0 +1,4 @@
+# Publicação na Netlify: site estático, sem build.
+# A raiz do projeto é a pasta publicada (onde está o index.html).
+[build]
+  publish = "."

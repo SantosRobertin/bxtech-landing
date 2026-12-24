@@ -1,0 +1,560 @@
+<!doctype html>
+<!-- ============================================================
+     BXTech — landing page
+     Estrutura: index.html (conteúdo) + css/ (estilos) + js/ (comportamento)
+     Cores: só em css/variaveis.css. Preços e textos: neste arquivo.
+     Guia completo de edição e publicação: README.md
+     ============================================================ -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<!-- Título e descrição: o que aparece no Google e ao compartilhar o link -->
+<title>BXTECH</title>
+<meta name="description" content="BXTech | Manutenção de Computadores em Vitória/ES — computadores e notebooks em Vitória, Serra, Vila Velha e Cariacica. Diagnóstico R$ 80 descontado ao fechar o serviço e garantia de 90 dias." />
+<meta name="theme-color" content="#050807" />
+
+<!-- Prévia ao compartilhar no WhatsApp/Facebook (Open Graph).
+     ATENÇÃO: og:url e og:image precisam do endereço final do site.
+     Se o nome na Netlify ficar diferente de bxtech, troque "bxtech.netlify.app"
+     abaixo pelo endereço real (e depois pelo domínio próprio, quando houver). -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="BXTech" />
+<meta property="og:title" content="BXTech | Manutenção de Computadores em Vitória/ES" />
+<meta property="og:description" content="Manutenção de computadores e notebooks em Vitória, Serra, Vila Velha e Cariacica/ES. Diagnóstico R$ 80 descontado ao fechar o serviço · Garantia de 90 dias." />
+<meta property="og:url" content="https://bxtech.netlify.app/" />
+<meta property="og:image" content="https://bxtech.netlify.app/assets/og-bxtech.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Logo BXTech — Computadores e Notebooks" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BXTech | Manutenção de Computadores em Vitória/ES" />
+<meta name="twitter:description" content="Manutenção de computadores e notebooks em Vitória, Serra, Vila Velha e Cariacica/ES. Diagnóstico R$ 80 descontado ao fechar o serviço · Garantia de 90 dias." />
+<meta name="twitter:image" content="https://bxtech.netlify.app/assets/og-bxtech.png" />
+
+<!-- Favicon: ícone da aba do navegador e da tela inicial do celular -->
+<link rel="icon" type="image/png" href="assets/logo-bxtech.png" />
+<link rel="apple-touch-icon" href="assets/logo-bxtech.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<!-- Estilos separados por assunto (pasta css/).
+       A ordem importa: variaveis primeiro, responsivo e utilidades por último. -->
+  <link rel="stylesheet" href="css/variaveis.css" /><!-- todas as cores -->
+  <link rel="stylesheet" href="css/base.css" /><!-- reset e fundo -->
+  <link rel="stylesheet" href="css/cabecalho-e-hero.css" /><!-- topo e primeira tela -->
+  <link rel="stylesheet" href="css/sintomas.css" /><!-- cards de sintomas -->
+  <link rel="stylesheet" href="css/servicos-e-precos.css" /><!-- serviços e preços -->
+  <link rel="stylesheet" href="css/secoes.css" /><!-- como funciona, área, garantia, FAQ, rodapé -->
+  <link rel="stylesheet" href="css/responsivo.css" /><!-- celular e tablet -->
+  <link rel="stylesheet" href="css/utilidades.css" /><!-- ajustes pontuais -->
+</head>
+<body>
+<!-- Fundo ambiente: brilho verde fixo atrás de toda a página (decorativo) -->
+  <div class="ambient" aria-hidden="true"></div>
+
+<!-- Cabeçalho fixo: logo, menu e botão de WhatsApp.
+       Para trocar o número, procure por 5527988111330 neste arquivo. -->
+  <header id="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#topo" aria-label="BXTech — voltar ao topo">
+      <img src="assets/logo-bxtech.png" alt="BXTech — Computadores e Notebooks" width="878" height="581" />
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#sintomas">Sintomas</a>
+      <a href="#servicos">Serviços e preços</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#area">Área de atendimento</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn btn-wa btn-header" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20um%20or%C3%A7amento%20para%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- Conteúdo principal da página -->
+  <main id="topo">
+
+  <!-- HERO -->
+  <!-- HERO: primeira tela — título, chamada e botões
+       (card com logo/selos removido a pedido, para avaliar o visual sem imagem) -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Manutenção de PCs e notebooks</span>
+        <h1>Seu computador ou notebook <span class="accent">rápido e funcionando de novo.</span></h1>
+        <p class="lead">Diagnóstico preciso, <strong>preço fechado antes do serviço</strong>. Atendimento em Vitória, Serra, Vila Velha e Cariacica, com busca e entrega combinadas direto pelo WhatsApp.</p>
+        <p class="hero-anchor"><span class="dot" aria-hidden="true"></span> Diagnóstico R$ 80, descontado se fechar o serviço · Garantia de 90 dias</p>
+        <div class="hero-ctas">
+          <a class="btn btn-wa" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20um%20or%C3%A7amento%20para%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+            Pedir orçamento no WhatsApp
+          </a>
+          <a class="btn btn-ghost" href="#servicos">Ver serviços e preços</a>
+        </div>
+        <p class="hero-note"><span class="dot" aria-hidden="true"></span> Diagnóstico por R$ 80 — na sua casa, soma só o deslocamento. Fechou o serviço, os R$ 80 são descontados.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <!-- Faixa de confiança: 4 itens rápidos abaixo do hero -->
+  <div class="trust">
+    <div class="wrap trust-in">
+      <div class="trust-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+        <div><b>Ordem de serviço registrada</b><span>do diagnóstico à entrega</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5M11 8.5v5"/></svg>
+        <div><b>Diagnóstico técnico</b><span>R$ 80, descontado ao fechar</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div><b>Vitória, Serra, Vila Velha e Cariacica</b><span>busca e entrega combinadas</span></div>
+      </div>
+      <div class="trust-item">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.7 0 5 10 2.6 10 7.1 0 2.1-2.2 3.7-5 3.7-2.6 0-4.5-1-5.3-2.4"/></svg>
+        <div><b>Preço antes do serviço</b><span>orçamento fechado, sem surpresa</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINTOMAS -->
+  <!-- SINTOMAS: cards clicáveis. Clicar expande "o que pode ser / o que resolve";
+       o botão dentro do card abre o WhatsApp com a mensagem já preenchida. -->
+  <section id="sintomas">
+    <div class="wrap">
+      <div class="sec-tag reveal"><span class="n">01</span> Por onde começar</div>
+      <div class="sec-head reveal">
+        <h2>Qual é o problema <span class="accent">do seu equipamento?</span></h2>
+        <p class="side">Toque no sintoma para entender o que pode ser e o que resolve. Para falar com a BXTech, use o botão “Pedir orçamento” do card.</p>
+      </div>
+      <div class="symptoms">
+        <article class="symptom">
+          <button type="button" class="symptom-toggle" aria-expanded="false" aria-controls="sintoma-lento">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+            <span class="symptom-title">Lento e travando</span>
+            <span class="symptom-desc">Demora para ligar, abre tudo arrastando e congela no meio do uso.</span>
+            <span class="symptom-hint"><span class="hint-txt">Entender o problema</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          </button>
+          <div class="symptom-detail" id="sintoma-lento">
+            <div class="symptom-detail-in"><div class="symptom-detail-body">
+              <p><strong>O que pode ser:</strong> disco antigo já cansado, pouca memória, muitos programas abrindo junto com o Windows, vírus ou sistema sobrecarregado. Nem sempre é caso de trocar o equipamento.</p>
+              <p><strong>O que resolve:</strong> o diagnóstico mostra onde está o gargalo. Conforme o caso, otimização e remoção de vírus, formatação ou upgrade de SSD/memória devolvem a velocidade. Diagnóstico de R$ 80, descontado ao fechar o serviço.</p>
+            </div></div>
+          </div>
+          <div class="symptom-cta-wrap">
+            <a class="symptom-cta" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Meu%20computador%2Fnotebook%20est%C3%A1%20lento%20e%20travando.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener">Pedir orçamento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="symptom">
+          <button type="button" class="symptom-toggle" aria-expanded="false" aria-controls="sintoma-nao-liga">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></span>
+            <span class="symptom-title">Não liga / sem imagem</span>
+            <span class="symptom-desc">Aperta o botão e nada acontece, ou liga mas a tela fica preta.</span>
+            <span class="symptom-hint"><span class="hint-txt">Entender o problema</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          </button>
+          <div class="symptom-detail" id="sintoma-nao-liga">
+            <div class="symptom-detail-in"><div class="symptom-detail-body">
+              <p><strong>O que pode ser:</strong> fonte ou carregador com defeito, bateria que não segura mais carga, memória mal encaixada, tela ou placa com problema. Evite ficar insistindo no botão de ligar várias vezes seguidas.</p>
+              <p><strong>O que resolve:</strong> testes de energia e dos componentes para achar a causa antes de trocar qualquer peça. Você recebe o orçamento fechado e só aprova se fizer sentido. Diagnóstico de R$ 80, descontado ao fechar o serviço.</p>
+            </div></div>
+          </div>
+          <div class="symptom-cta-wrap">
+            <a class="symptom-cta" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Meu%20computador%2Fnotebook%20n%C3%A3o%20liga%20%2F%20est%C3%A1%20sem%20imagem.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Pedir orçamento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="symptom">
+          <button type="button" class="symptom-toggle" aria-expanded="false" aria-controls="sintoma-tela-azul">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m12 7-2 3h4l-2 3"/></svg></span>
+            <span class="symptom-title">Tela azul / reiniciando</span>
+            <span class="symptom-desc">Erros do Windows, reinicializações do nada e perda do que estava aberto.</span>
+            <span class="symptom-hint"><span class="hint-txt">Entender o problema</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          </button>
+          <div class="symptom-detail" id="sintoma-tela-azul">
+            <div class="symptom-detail-in"><div class="symptom-detail-body">
+              <p><strong>O que pode ser:</strong> memória com defeito, disco falhando, superaquecimento, driver problemático ou sistema corrompido. Se conseguir, anote a mensagem de erro que aparece na tela azul — ela ajuda no diagnóstico.</p>
+              <p><strong>O que resolve:</strong> testes de memória e disco e análise dos erros para atacar a causa certa: correção de driver/sistema, formatação ou troca da peça defeituosa, conforme o caso.</p>
+            </div></div>
+          </div>
+          <div class="symptom-cta-wrap">
+            <a class="symptom-cta" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Meu%20computador%2Fnotebook%20est%C3%A1%20dando%20tela%20azul%20e%20reiniciando%20sozinho.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Pedir orçamento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="symptom">
+          <button type="button" class="symptom-toggle" aria-expanded="false" aria-controls="sintoma-esquentando">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z"/></svg></span>
+            <span class="symptom-title">Esquentando demais</span>
+            <span class="symptom-desc">Ventoinha no máximo, carcaça quente e desligamentos por temperatura.</span>
+            <span class="symptom-hint"><span class="hint-txt">Entender o problema</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          </button>
+          <div class="symptom-detail" id="sintoma-esquentando">
+            <div class="symptom-detail-in"><div class="symptom-detail-body">
+              <p><strong>O que pode ser:</strong> poeira acumulada por dentro, pasta térmica ressecada ou ventoinha com defeito. Continuar usando assim faz o equipamento desligar sozinho e pode encurtar a vida útil das peças.</p>
+              <p><strong>O que resolve:</strong> limpeza interna completa com troca da pasta térmica e teste de temperatura na entrega. Se a ventoinha estiver com defeito, a troca é cotada antes, sem surpresa.</p>
+            </div></div>
+          </div>
+          <div class="symptom-cta-wrap">
+            <a class="symptom-cta" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Meu%20computador%2Fnotebook%20est%C3%A1%20esquentando%20muito%20e%20desligando.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener">Pedir orçamento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="symptom">
+          <button type="button" class="symptom-toggle" aria-expanded="false" aria-controls="sintoma-wifi">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/><path d="m2 2 20 20"/></svg></span>
+            <span class="symptom-title">Wi-Fi caindo</span>
+            <span class="symptom-desc">Sinal some, a conexão cai toda hora ou a rede nem aparece.</span>
+            <span class="symptom-hint"><span class="hint-txt">Entender o problema</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          </button>
+          <div class="symptom-detail" id="sintoma-wifi">
+            <div class="symptom-detail-in"><div class="symptom-detail-body">
+              <p><strong>O que pode ser:</strong> driver desatualizado ou corrompido, placa de Wi-Fi ou antena com defeito, configuração errada — ou até o roteador e o sinal fraco no ambiente. Nem sempre o problema é o equipamento.</p>
+              <p><strong>O que resolve:</strong> teste da conexão, atualização ou reinstalação do driver e verificação da placa e da antena. Quando o problema permite, dá para resolver até por suporte remoto.</p>
+            </div></div>
+          </div>
+          <div class="symptom-cta-wrap">
+            <a class="symptom-cta" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20O%20Wi-Fi%20do%20meu%20computador%2Fnotebook%20fica%20caindo.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Pedir orçamento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+        <article class="symptom">
+          <button type="button" class="symptom-toggle" aria-expanded="false" aria-controls="sintoma-tela-teclado-bateria">
+            <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="m9.5 8 5 4M14.5 8l-5 4"/></svg></span>
+            <span class="symptom-title">Tela, teclado ou bateria</span>
+            <span class="symptom-desc">Tela quebrada ou com manchas, teclas falhando, bateria que não segura carga.</span>
+            <span class="symptom-hint"><span class="hint-txt">Entender o problema</span><span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></span>
+          </button>
+          <div class="symptom-detail" id="sintoma-tela-teclado-bateria">
+            <div class="symptom-detail-in"><div class="symptom-detail-body">
+              <p><strong>O que pode ser:</strong> tela trincada ou com manchas, teclas que pararam de responder ou bateria no fim da vida útil. Se a bateria estiver estufada, pare de usar o notebook e não aperte a carcaça.</p>
+              <p><strong>O que resolve:</strong> identificação do modelo exato da peça, cotação aprovada por você antes da compra, troca e teste completo na entrega.</p>
+            </div></div>
+          </div>
+          <div class="symptom-cta-wrap">
+            <a class="symptom-cta" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Preciso%20trocar%20a%20tela%2C%20o%20teclado%20ou%20a%20bateria%20do%20meu%20notebook.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener">Pedir orçamento <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS E PREÇOS -->
+  <!-- SERVIÇOS E PREÇOS: diagnóstico em destaque + tabela de mão de obra.
+       Para mudar um preço, edite o valor no texto abaixo (ex.: R$ 130).
+       Peça não entra no preço: é cotada na hora, como diz o bloco da página. -->
+  <section class="services" id="servicos">
+    <div class="wrap">
+      <div class="sec-tag reveal"><span class="n">02</span> Serviços e preços</div>
+      <div class="sec-head reveal">
+        <h2>Preço claro, <span class="accent">antes de começar.</span></h2>
+        <p class="side">Valores de mão de obra, sem peça e sem licença inclusas. Toque em um serviço para pedir pelo WhatsApp.</p>
+      </div>
+
+      <a class="service-guide reveal" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20fazer%20um%20diagn%C3%B3stico%20no%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">
+        <span class="guide-txt">Não sabe qual serviço é o seu? Comece pelo diagnóstico de R$ 80 — a gente descobre o problema e te passa o orçamento fechado.</span>
+        <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <div class="price-how reveal">
+        <h3>Como o preço é formado</h3>
+        <p class="how-intro">O valor final é a soma de até três partes — e você aprova tudo antes de começar:</p>
+        <ol>
+          <li><span class="n">1.</span><span><strong>Mão de obra</strong> do serviço</span></li>
+          <li><span class="n">2.</span><span><strong>Deslocamento</strong> — só se a gente buscar e entregar, ou avaliar na sua casa. Calculado pela distância e informado no orçamento</span></li>
+          <li><span class="n">3.</span><span><strong>Peça ou licença</strong> — só se precisar. Cotada pra você antes, e só comprada com a sua aprovação</span></li>
+        </ol>
+        <p class="how-close">Diagnóstico de R$ 80 descontado ao fechar o serviço. Orçamento fechado, sem surpresa: nada entra na conta sem a sua aprovação, e a mão de obra você só paga na entrega, com o equipamento testado.</p>
+      </div>
+
+      <div class="featured">
+        <div class="f-main">
+          <span class="f-badge">Comece por aqui</span>
+          <h3>Diagnóstico técnico — R$ 80</h3>
+          <p class="benefit">A gente descobre o problema e te passa o orçamento fechado antes de qualquer serviço — você decide se fecha.</p>
+          <p>A gente descobre o problema e te passa o orçamento fechado antes de qualquer serviço. Na sua casa, soma só o deslocamento (conforme a distância). Fechou o serviço com a BXTech, os R$ 80 são descontados — você só paga o deslocamento da ida, se houve.</p>
+          <p class="f-example"><strong>Exemplo:</strong> você mora a 15 km e fecha uma formatação de R$ 130 → total <span class="total">R$ 175</span> (formatação + deslocamento; diagnóstico descontado).</p>
+        </div>
+        <div class="f-side">
+          <div class="f-price"><span class="what">Diagnóstico técnico</span><span class="val"><small>R$</small> 80</span></div>
+          <div class="f-price"><span class="what">Na sua casa</span><span class="val"><small>+ deslocamento</small></span></div>
+          <div class="f-price"><span class="what">Fechou o serviço</span><span class="val"><small>− R$</small> 80</span></div>
+          <a class="btn btn-wa" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20fazer%20um%20diagn%C3%B3stico%20no%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">Quero o diagnóstico</a>
+        </div>
+      </div>
+
+      <div class="price-grid">
+        <div class="price-group">
+          <h3>Sistema e software</h3>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Preciso%20de%20suporte%20remoto%20para%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Suporte remoto</span><span class="benefit">A gente resolve pela internet, sem você sair de casa.</span><span class="desc">Primeira hora R$ 60, hora adicional R$ 40. Só por acordo mútuo; se não resolver remotamente, o valor pago vira crédito no serviço presencial.</span></span>
+            <span class="val"><span class="pre">1ª hora</span><span class="amt"><span class="cur">R$</span> 60</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20otimiza%C3%A7%C3%A3o%20e%20remo%C3%A7%C3%A3o%20de%20v%C3%ADrus%20no%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Otimização e remoção de vírus</span><span class="benefit">Tira vírus e o que pesa, deixa só o que você usa.</span><span class="desc">Limpeza de vírus e programas que pesam no sistema.</span></span>
+            <span class="val"><span class="amt"><span class="cur">R$</span> 90</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20formatar%20meu%20computador%2Fnotebook%20com%20drivers%20e%20programas." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Formatação completa</span><span class="benefit">Sistema limpo e rápido, com os programas básicos instalados e prontos pra usar.</span><span class="desc">Sistema reinstalado, com drivers e programas essenciais.</span></span>
+            <span class="val"><span class="amt"><span class="cur">R$</span> 130</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20formatar%20meu%20computador%2Fnotebook%20com%20backup%20dos%20meus%20arquivos." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Formatação + backup</span><span class="benefit">Seus documentos e fotos salvos antes e devolvidos organizados.</span><span class="desc">Backup de até 100 GB, com disco saudável, devolvido organizado nas mesmas pastas. Backup maior é ajustado na conversa, antes do serviço. Disco com problema de leitura vira avaliação de recuperação.</span></span>
+            <span class="val"><span class="pre">a partir de</span><span class="amt"><span class="cur">R$</span> 170</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Preciso%20recuperar%20dados%20do%20meu%20computador%2Fnotebook.%20Pode%20avaliar%3F" target="_blank" rel="noopener">
+            <span class="info"><span class="name">Recuperação de dados</span><span class="benefit">Tentamos trazer de volta fotos e arquivos apagados.</span><span class="desc">Avaliação pelo diagnóstico de R$ 80. Simples a partir de R$ 200 (arquivo apagado/formatado, disco saudável). Se não recuperar nada, você paga só o diagnóstico; recuperando, o diagnóstico é descontado. Disco com defeito físico fica fora do escopo — indicamos laboratório especializado.</span></span>
+            <span class="val"><span class="pre">a partir de</span><span class="amt"><span class="cur">R$</span> 200</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+
+        <div class="price-group">
+          <h3>Hardware e upgrades</h3>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20fazer%20upgrade%20de%20mem%C3%B3ria%20RAM%20no%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Upgrade de memória RAM</span><span class="benefit">Mais memória pra abrir vários programas sem travar.</span><span class="desc">Instalação e teste da nova memória. Peça não inclusa.</span></span>
+            <span class="val"><span class="amt"><span class="cur">R$</span> 60</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20limpeza%20interna%20com%20troca%20de%20pasta%20t%C3%A9rmica." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Limpeza interna + pasta térmica</span><span class="benefit">Para de esquentar, de fazer barulho e de desligar sozinho.</span><span class="desc">PC R$ 120 · Notebook R$ 150. Menos calor, menos ruído.</span><span class="desc">Notebook leva mais tempo pra abrir e limpar com segurança, por isso custa um pouco mais que PC.</span></span>
+            <span class="val"><span class="linha-valor"><span class="rotulo">PC</span><span class="amt"><span class="cur">R$</span> 120</span></span><span class="linha-valor"><span class="rotulo">Notebook</span><span class="amt"><span class="cur">R$</span> 150</span></span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20instalar%20um%20SSD%20com%20migra%C3%A7%C3%A3o%20dos%20meus%20dados." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Instalação de SSD + migração</span><span class="benefit">Seus arquivos e programas vão junto pro SSD novo, sem perder nada. O computador passa a ligar em segundos.</span><span class="desc">Seu sistema e arquivos migrados para o SSD. Peça não inclusa.</span></span>
+            <span class="val"><span class="amt"><span class="cur">R$</span> 120</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Preciso%20trocar%20a%20tela%2C%20o%20teclado%20ou%20a%20bateria%20do%20meu%20notebook." target="_blank" rel="noopener">
+            <span class="info"><span class="name">Troca de tela, teclado ou bateria</span><span class="benefit">Peça nova instalada e testada na sua frente.</span><span class="desc">Mão de obra a partir de R$ 120, conforme o acesso à peça no seu notebook. Peça à parte, cotada antes pelo preço de custo, com o anúncio mostrado pra você aprovar.</span></span>
+            <span class="val"><span class="pre">a partir de</span><span class="amt"><span class="cur">R$</span> 120</span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+          <a class="price-row" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20montar%20um%20PC.%20Pode%20me%20passar%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener">
+            <span class="info"><span class="name">Montagem de PC</span><span class="benefit">PC montado, organizado e testado, pronto pra ligar e usar.</span><span class="desc">Convencional: peças padrão, air cooler e organização básica de cabos. Gamer: water cooler, RGB e controladoras, organização caprichada de cabos e testes de estresse inclusos.</span></span>
+            <span class="val"><span class="linha-valor"><span class="rotulo">Convencional</span><span class="amt"><span class="cur">R$</span> 180</span></span><span class="linha-valor"><span class="rotulo">Gamer</span><span class="amt"><span class="cur">R$</span> 250</span></span></span>
+            <span class="arr"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="other-problem reveal">
+        <div>
+          <h3>Outro problema / não sei</h3>
+          <p>Conta pra gente o que está acontecendo que a gente te orienta, sem compromisso.</p>
+        </div>
+        <a class="btn btn-wa" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Tenho%20outro%20problema%20%2F%20n%C3%A3o%20sei%20qual%20servi%C3%A7o%20preciso.%20Pode%20me%20orientar%3F" target="_blank" rel="noopener">Pedir orçamento</a>
+      </div>
+
+      <div class="price-how reveal bloco-respiro">
+        <h3>Mão de obra e peça são coisas separadas</h3>
+        <p class="how-intro">Os valores dos serviços são só a nossa mão de obra, que é fixa e garantida. A peça é cobrada à parte, pelo preço de custo, e o valor dela varia conforme o modelo e a loja — por isso a gente cota na hora, busca o melhor custo-benefício e te mostra o anúncio antes de comprar. Quer pronta entrega? A gente encontra a opção mais rápida. Prefere economizar? Cotamos em lojas como Mercado Livre e você escolhe na conversa. Nada é comprado sem a sua aprovação.</p>
+      </div>
+
+      <div class="price-how reveal bloco-respiro">
+        <h3>Antes de formatar, você precisa saber</h3>
+        <p class="how-intro">Formatar apaga tudo do computador: arquivos, fotos e programas. Por isso, na formatação com backup a gente salva antes seus documentos, fotos e arquivos pessoais e devolve tudo organizado depois. Programas são reinstalados nas versões gratuitas ou nas que você já tem licença — se precisar de licença nova de Windows ou Office, cotamos antes, sem compromisso.</p>
+      </div>
+
+      <p class="price-note reveal">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Peças e licenças de software não estão inclusas nos valores acima. Quando o serviço precisa de peça, ela é orçada à parte e paga via Pix antecipado; a mão de obra você paga na entrega.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <!-- COMO FUNCIONA: os 4 passos, do primeiro contato à entrega testada -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <div class="sec-tag reveal"><span class="n">03</span> Como funciona</div>
+      <div class="sec-head reveal">
+        <h2>Do primeiro contato <span class="accent">à entrega testada.</span></h2>
+        <p class="side">Você sabe o que vai ser feito e quanto vai custar antes de qualquer parafuso ser aberto.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="n">01</div>
+          <h3>Chama no WhatsApp</h3>
+          <p>Descreva o sintoma e o modelo do equipamento. A gente combina o <strong>diagnóstico na sua casa</strong> ou a busca do aparelho.</p>
+        </div>
+        <div class="step reveal d1">
+          <div class="n">02</div>
+          <h3>Diagnóstico e orçamento</h3>
+          <p>Diagnóstico de <strong>R$ 80</strong> para descobrir o problema e fechar o orçamento. Na sua casa, soma só o <strong>deslocamento</strong> — e os R$ 80 são <strong>descontados</strong> se você fechar o serviço.</p>
+        </div>
+        <div class="step reveal d2">
+          <div class="n">03</div>
+          <h3>Você aprova, a gente executa</h3>
+          <p>Só começa depois da sua aprovação. Se precisar de peça, ela é paga via <strong>Pix antecipado</strong>.</p>
+        </div>
+        <div class="step reveal d3">
+          <div class="n">04</div>
+          <h3>Entrega testada</h3>
+          <p>Equipamento testado na sua frente e mão de obra paga na entrega.</p>
+        </div>
+      </div>
+      <div class="price-how reveal bloco-respiro-grande">
+        <h3>Pagamento protegido pra você</h3>
+        <p class="how-intro">A mão de obra você só paga na entrega, com o equipamento testado na sua frente. Se o serviço precisar de peça, ela é encomendada especialmente pro seu equipamento: você aprova o valor antes, paga a peça no Pix e recebe o comprovante da compra. Nada é cobrado sem a sua aprovação, e todo serviço tem ordem de serviço registrada.</p>
+        <p class="how-intro texto-esquerda-respiro">Aceitamos Pix e cartão. Já comprou a peça? Pode trazer que a gente instala, testa e entrega funcionando — a garantia de 90 dias vale pro nosso serviço; se a peça que você trouxe der defeito, a responsabilidade dela é sua.</p>
+      </div>
+      <div class="price-how reveal bloco-respiro">
+        <h3>Prazos típicos</h3>
+        <ol>
+          <li><span class="n">1.</span><span><strong>Diagnóstico:</strong> orçamento no mesmo dia da avaliação</span></li>
+          <li><span class="n">2.</span><span><strong>Formatação, limpeza e otimização:</strong> 1 dia útil</span></li>
+          <li><span class="n">3.</span><span><strong>Troca de peça (SSD, RAM, tela, teclado, bateria):</strong> 1 dia útil depois que a peça chega</span></li>
+          <li><span class="n">4.</span><span><strong>Montagem de PC:</strong> 2 dias úteis com as peças em mãos</span></li>
+          <li><span class="n">5.</span><span><strong>Recuperação de dados:</strong> prazo informado na avaliação, conforme o caso</span></li>
+        </ol>
+        <p class="how-close">Prazo contado a partir da aprovação do orçamento; se algo mudar, avisamos antes — você nunca fica sem notícia do seu equipamento.</p>
+      </div>
+      <div class="price-how reveal bloco-respiro">
+        <h3>Antes de entregar</h3>
+        <p class="how-intro texto-esquerda">Manda o carregador junto e, se tiver senha, avisa pra gente conseguir testar. Seus arquivos são tratados com sigilo — a gente só mexe no que o serviço pede. Desistiu depois do diagnóstico? Você paga só os R$ 80 e o deslocamento, sem multa e sem constrangimento.</p>
+      </div>
+      <div class="price-how reveal bloco-respiro">
+        <h3>Como funciona o suporte remoto</h3>
+        <p class="how-intro texto-esquerda">Com a sua autorização, a gente acessa seu computador pela internet enquanto você acompanha tudo na tela. Você pode encerrar o acesso a qualquer momento. Só fazemos remoto quando o problema permite e os dois concordam — se não resolver, o valor pago vira crédito no atendimento presencial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREA DE ATENDIMENTO -->
+  <!-- ÁREA ATENDIDA: Vitória, Serra, Vila Velha e Cariacica + regra de deslocamento -->
+  <section id="area" class="secao-colada">
+    <div class="wrap">
+      <div class="sec-tag reveal"><span class="n">04</span> Área de atendimento</div>
+      <div class="sec-head reveal">
+        <h2>Atendemos <span class="accent">Vitória, Serra, Vila Velha e Cariacica.</span></h2>
+        <p class="side">Diagnóstico na sua casa, busca e entrega combinados pelo WhatsApp. O deslocamento é cobrado por viagem, ida e volta — e não é descontado ao fechar o serviço; quem é descontado é o diagnóstico de R$ 80.</p>
+      </div>
+      <div class="area-grid">
+        <div class="cities reveal">
+          <div class="city"><span class="idx">01</span><span class="name">Vitória</span><span class="uf">ES</span></div>
+          <div class="city"><span class="idx">02</span><span class="name">Serra</span><span class="uf">ES</span></div>
+          <div class="city"><span class="idx">03</span><span class="name">Vila Velha</span><span class="uf">ES</span></div>
+          <div class="city"><span class="idx">04</span><span class="name">Cariacica</span><span class="uf">ES</span></div>
+        </div>
+        <div class="travel reveal d1">
+          <h3>Deslocamento por viagem</h3>
+          <p>Valor de ida e volta, cobrado à parte do serviço, conforme a distância.</p>
+          <div class="travel-row"><span class="dist">Até 10 km</span><span class="fee">R$ 25</span></div>
+          <div class="travel-row"><span class="dist">De 11 a 25 km</span><span class="fee">R$ 45</span></div>
+          <div class="travel-row"><span class="dist">De 26 a 40 km</span><span class="fee">R$ 65</span></div>
+          <div class="travel-row"><span class="dist">Acima de 40 km</span><span class="fee">R$ 1,80/km</span></div>
+          <p class="fine">Acima de 40 km, o cálculo é por quilômetro rodado, arredondado para cima. Buscar o equipamento e entregar de volta são duas viagens.</p>
+        </div>
+      </div>
+      <div class="price-how reveal bloco-respiro">
+        <h3>Deslocamento, sem surpresa</h3>
+        <p class="how-intro">Atendemos Vitória, Serra, Vila Velha e Cariacica. Se a gente buscar e entregar seu equipamento, o deslocamento é calculado pela distância da sua casa e informado fechado no orçamento, antes de qualquer compromisso. Avaliação na sua casa é uma ida só. Você também pode trazer e buscar o equipamento e não pagar deslocamento nenhum.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GARANTIA -->
+  <!-- GARANTIA: 90 dias no serviço; peça nova com garantia do fabricante -->
+  <section class="guarantee">
+    <div class="wrap">
+      <div class="g-card reveal">
+        <div class="g-num">90<small>DIAS</small></div>
+        <div class="g-text">
+          <h2>Garantia de verdade no serviço.</h2>
+          <p>A garantia do nosso serviço é de 90 dias. Peça nova tem a garantia do fabricante — a gente te entrega a nota e os papéis, e se der problema dentro do prazo, a gente te ajuda a acionar. Se o mesmo problema voltar nesse período, a gente resolve. O que a garantia cobre e o que não cobre está aqui embaixo, antes de você fechar.</p>
+          <p class="texto-esquerda-respiro">Se o problema for do serviço feito, o retorno da garantia não tem custo de deslocamento. A garantia não cobre queda, líquido ou problema novo sem relação com o serviço.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <!-- FAQ: perguntas frequentes (abre uma por vez, ver js/main.js) -->
+  <section id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <div class="sec-tag"><span class="n">05</span> Dúvidas frequentes</div>
+        <h2 class="titulo-faq">Antes de <span class="destaque-verde">chamar,</span> talvez isto ajude.</h2>
+        <p class="texto-garantia-final">Não achou sua dúvida? Chama no WhatsApp que a gente responde direto, sem robô.</p>
+        <a class="btn btn-ghost respiro-acima" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Tenho%20uma%20d%C3%BAvida%20sobre%20um%20servi%C3%A7o." target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary><span class="q">O diagnóstico é cobrado mesmo se eu fechar o serviço?</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="a">Não. O diagnóstico custa <strong>R$ 80</strong> e esse valor é <strong>descontado do serviço</strong> quando você aprova o orçamento. Se o diagnóstico for na sua casa, soma só o <strong>deslocamento</strong> conforme a distância — esse não é descontado. Exemplo: a 15 km, formatação de R$ 130 sai por <strong>R$ 175 no total</strong> (R$ 130 + R$ 45 de deslocamento, diagnóstico descontado). Você só paga o diagnóstico separado se decidir não fazer o reparo.</div>
+        </details>
+        <details>
+          <summary><span class="q">As peças estão inclusas nos preços?</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="a">Não — os valores são de <strong>mão de obra</strong>. Se o serviço precisar de peça (SSD, memória, tela, bateria…), ela é orçada à parte e paga via <strong>Pix antecipado</strong>. A mão de obra você paga só na entrega, com o equipamento testado.</div>
+        </details>
+        <details>
+          <summary><span class="q">Vocês vêm até minha casa? Buscam e entregam o equipamento?</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="a">Sim, em Vitória, Serra, Vila Velha e Cariacica. O diagnóstico na sua casa é o mesmo <strong>R$ 80</strong>, mais o deslocamento. O deslocamento é cobrado <strong>por viagem de ida e volta</strong>: R$ 25 até 10 km, R$ 45 de 11 a 25 km, R$ 65 de 26 a 40 km e R$ 1,80/km acima disso. Buscar e entregar são duas viagens.</div>
+        </details>
+        <details>
+          <summary><span class="q">Qual é a garantia do serviço?</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="a"><strong>90 dias</strong> no serviço realizado. Peça nova tem a garantia do fabricante — a gente te entrega a nota e os papéis, e se der problema dentro do prazo, a gente te ajuda a acionar.</div>
+        </details>
+        <details>
+          <summary><span class="q">Vocês consertam celular ou fazem solda em placa?</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="a">Não. O foco da BXTech é <strong>computador e notebook</strong>: formatação, limpeza, upgrades, troca de peças e diagnóstico. Solda em placa-mãe e manutenção de celular não fazem parte dos serviços.</div>
+        </details>
+        <details>
+          <summary><span class="q">A recuperação de dados é garantida?</span><span class="plus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <div class="a">Não é possível garantir: depende do estado do disco. Primeiro fazemos a <strong>avaliação pelo diagnóstico de R$ 80</strong>, que diz se dá pra recuperar e quanto custa. A recuperação simples custa <strong>a partir de R$ 200</strong> (arquivo apagado/formatado, disco saudável). <strong>Se não recuperar nada, você paga só o diagnóstico</strong>; recuperando, o diagnóstico é descontado. Disco com defeito físico fica fora do escopo — indicamos um laboratório especializado.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <!-- CHAMADA FINAL: logo, título e botão de WhatsApp -->
+  <div class="final">
+    <div class="wrap">
+      <img src="assets/logo-bxtech.png" alt="Logo BXTech — Computadores e Notebooks" width="878" height="581" />
+      <h2>Seu equipamento merece <span class="accent">voltar a voar.</span></h2>
+      <p>Chama no WhatsApp, descreve o problema e recebe o orçamento. Diagnóstico de R$ 80 descontado ao fechar o serviço.</p>
+      <a class="btn btn-wa" href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20um%20or%C3%A7amento%20para%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+        Pedir orçamento agora
+      </a>
+      <p class="phone">WhatsApp <a href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20um%20or%C3%A7amento%20para%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">(27) 98811-1330</a> · Instagram <a href="https://www.instagram.com/bxtech.vix/" target="_blank" rel="noopener">@bxtech.vix</a></p>
+    </div>
+  </div>
+
+</main>
+
+<!-- Rodapé: logo, links das seções e redes sociais -->
+  <footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <img src="assets/logo-bxtech.png" alt="BXTech — Computadores e Notebooks" width="878" height="581" />
+      <div class="foot-links">
+        <a href="#sintomas">Sintomas</a>
+        <a href="#servicos">Serviços e preços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#faq">Dúvidas</a>
+        <a href="https://www.instagram.com/bxtech.vix/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/5527988111330?text=Ol%C3%A1%2C%20BXTech!%20Quero%20um%20or%C3%A7amento%20para%20meu%20computador%2Fnotebook." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>BXTech — Manutenção de computadores e notebooks</span>
+      <span>Vitória · Serra · Vila Velha · Cariacica — ES</span>
+      <span>(27) 98811-1330</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Comportamento da página: cabeçalho, animações, sintomas e FAQ -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
